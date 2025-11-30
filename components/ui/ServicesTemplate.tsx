@@ -3,7 +3,19 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const ServicesTemplate = ({ pageData }) => {
+interface PageData {
+  heroImg: string;
+  title: string;
+  imageGallery: string[];
+  content: {
+    title: string;
+    dec1: string;
+    dec2: string;
+  };
+  designImg: string;
+}
+
+const ServicesTemplate = ({ pageData }: { pageData: PageData }) => {
   return (
     <section>
       <div className="h-[500px] relative flex items-center justify-center overflow-hidden">

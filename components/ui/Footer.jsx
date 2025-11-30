@@ -1,6 +1,6 @@
 export default function Footer() {
-    return (
-      <footer className="bg-foreground text-background pt-16 pb-6">
+  return (
+    <footer className="bg-neutral-900 text-white pt-16 pb-6">
       {/* Main Footer Section */}
       <div className="max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-12 border-b border-gray-800 pb-10">
         {/* About Us */}
@@ -32,9 +32,9 @@ export default function Footer() {
           <h3 className="text-lg font-semibold text-gray-400 mb-4">Get In Touch</h3>
           <ul className="space-y-2 text-sm">
             <li>
-              Toronto: <span className="text-white font-semibold">128-23-688585</span>
+              Toronto: <span className="text-white font-semibold">+1 368-999-1222</span>
             </li>
-           
+
           </ul>
 
         </div>
@@ -43,9 +43,8 @@ export default function Footer() {
       {/* Bottom Footer Section */}
       <div className="w-full px-6 mt-6 text-center text-xs text-gray-300">
         <p>© 2023 Value Homes</p>
-       
+
       </div>
     </footer>
-    );
-  }
-  
+  );
+}

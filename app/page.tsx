@@ -1,172 +1,204 @@
 "use client";
 import AutoScaleCarousel from "@/components/ui/AutoScaleCarousel";
-import ImageSection from "@/components/ui/ImageSection";
 import Image from "next/image";
+import Link from "next/link";
+import { FaCheckCircle, FaHome, FaHardHat, FaSmile } from "react-icons/fa";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const slides = [
-    { src: "/images/hero3.avif", alt: "Hero 1" },
-    { src: "/images/hero2.avif", alt: "Hero 2" },
-    { src: "/images/hero1.avif", alt: "Hero 3" },
-    { src: "/images/hero4.avif", alt: "Hero 3" },
+    { src: "/images/Ktichencabninetrenovation.jpg", alt: "Exquisite Kitchens" },
+    { src: "/images/Housernovationwork.jpg", alt: "Modern Living" },
+    { src: "/images/BasementRenovation.jpg", alt: "Basement Renovations" },
   ];
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen">
-      {/* Hero Section */}
-      <AutoScaleCarousel slides={slides} interval={3500} />
-
-      {/* Image Section */}
-      <ImageSection />
-
-      {/* Content Section */}
-      <section className="w-full">
-        {/* Top Section */}
-        <div className="flex flex-col items-center text-center py-16 px-6 bg-white">
-          <h1 className="text-6xl md:text-7xl font-bold text-foreground font-heading">
-            We Bring Your Dream Home to Life
-          </h1>
-          <h1 className="text-6xl md:text-7xl font-bold text-foreground font-heading mt-2">
-            Home Renovation Contractors
-          </h1>
-          <p className="text-4xl text-gray-600 mt-3 mb-4">
-            Family Owned And Operated For Over 10 Years
-          </p>
-
-          <p className="max-w-3xl mt-6 text-gray-500 text-3xl md:text-base">
-            At ValueHomes, we specialize in delivering comprehensive
-            construction and renovation solutions that bring design dreams to
-            life. With years of industry expertise, our team of professionals
-            handles every phase — from initial design and planning to final
-            finishing touches — ensuring superior quality and craftsmanship
-            throughout. Our commitment to transparency, timelines, and client
-            satisfaction has earned us the trust of homeowners and businesses
-            alike. At ValueHomes, we don’t just build structures — we build
-            lasting relationships and spaces that inspire!
-          </p>
-
-          {/* Button */}
-
-          <button className="mt-10 bg-foreground text-background px-6 py-3 font-semibold uppercase transition-colors duration-300 hover:bg-primary">
-            Book a Consultation
-          </button>
-        </div>
-
-        {/* Bottom Black Section */}
-        <div className="bg-foreground text-background text-center py-20 px-6">
-          <h3 className="text-4xl md:text-5xl font-bold">
-            FREE Virtual Design And <br /> Budget Consultations
-          </h3>
-
-          <button className="mt-12 bg-background text-foreground px-6 py-3 font-semibold uppercase transition-colors duration-300 hover:bg-primary hover:text-background">
-            Book a Time Today!
-          </button>
-
-          <p className="text-lg text-background mt-8 max-w-xl mx-auto">
-            We will walk you through your home and assess key design elements
-            and budget considerations.
-          </p>
-        </div>
-      </section>
-
-      {/* Design Section */}
-      <section className="w-full h-screen flex flex-col md:flex-row">
-        {/* Left - Image */}
-        <div className="md:w-1/2 w-full h-1/2 md:h-full relative">
-          <Image
-            src="/images/houzzSection.avif"
-            alt="Modern interior design"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
-
-        {/* Right - Content */}
-        <div className="md:w-1/2 w-full h-1/2 md:h-full flex items-center justify-center bg-white">
-          <div className="flex flex-col items-center justify-center text-center px-2">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
-              It&apos;s All About The Details. <br />
-              When It Comes To Design.
-            </h2>
-
-            <p className="text-gray-500 mt-5 max-w-md text-lg">
-              Every project needs a properly structured plan that guides the
-              renovation process; a road map with details.
+    <main className="flex flex-col min-h-screen font-sans text-foreground">
+      {/* Hero Section - PCL Style: Full width, bold text overlay */}
+      <section className="relative h-screen w-full">
+        <AutoScaleCarousel slides={slides} interval={5000} />
+        <div className="absolute inset-0 bg-black/10 flex items-center justify-center">
+          <div className="text-center text-white px-6 max-w-5xl">
+            <h1 className="text-5xl md:text-7xl font-bold font-heading tracking-tight mb-6 drop-shadow-lg">
+              BUILDING A BETTER FUTURE
+            </h1>
+            <p className="text-xl md:text-2xl font-light mb-10 drop-shadow-md max-w-3xl mx-auto">
+              We don't just build structures; we create spaces where life happens.
+              Experience the optimism of a perfectly crafted home.
             </p>
-
-            <button className="mt-8 bg-foreground text-background px-6 py-3 font-semibold uppercase transition-colors duration-300 hover:bg-primary hover:text-background rounded-none">
-              Learn More
-            </button>
+            <div className="flex flex-col md:flex-row gap-4 justify-center">
+              <Link
+                href="/projects"
+                className="bg-primary hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                VIEW OUR WORK
+              </Link>
+              <Link
+                href="/contact"
+                className="bg-background hover:bg-gray-100 text-primary px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              >
+                START YOUR PROJECT
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="relative w-full h-[650px] flex items-center justify-center overflow-hidden">
-        <Image
-          src="/images/wholeHouse.avif"
-          alt="Modern kitchen interior"
-          fill
-          className="object-cover object-center"
-          priority
-        />
-
-        <div className="relative z-10 bg-white/20 backdrop-blur-sm text-center px-10 py-12 md:px-20 md:py-16 shadow-lg">
-          <h3 className="text-gray-700 text-lg md:text-xl">Best Of Houzz</h3>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mt-2">
-            11 Years In A Row
-          </h2>
-
-          <button className="mt-8 bg-foreground text-background px-6 py-3 font-semibold uppercase transition-colors duration-300 hover:bg-primary hover:text-background">
-            Learn More
-          </button>
-        </div>
-
-        <div className="absolute inset-0 bg-black/10"></div>
-      </section>
-
-      <section className="w-full h-screen flex flex-col md:flex-row">
-        {/* Left - Image */}
-
-        <div className="md:w-1/2 w-full h-1/2 md:h-full flex items-center justify-center bg-foreground">
-          <div className="flex flex-col items-center justify-center text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-background leading-tight">
-              2016, 2019, 2020, 2022, & 2023. <br />
-              NKBA award-winning. <br />
-              kitchen & bath design firm
-            </h2>
-
-            <p className="text-gray-300 mt-5 max-w-md text-sm">
-              Every project needs a properly structured plan that guides the
-              renovation process; a road map with details.
-            </p>
-
-            <button className="mt-8 bg-background text-foreground px-4 py-2 font-semibold uppercase transition-colors duration-300 hover:bg-primary hover:text-background rounded-none">
-              Learn More
-            </button>
+      {/* Stats / Impact Section - "Optimistic" & Trust-building */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 text-center">
+            <div className="p-6">
+              <FaHome className="text-5xl text-primary mx-auto mb-4" />
+              <h3 className="text-4xl font-bold text-foreground mb-2">500+</h3>
+              <p className="text-gray-600 dark:text-gray-300 font-medium uppercase tracking-wide">Homes Renovated</p>
+            </div>
+            <div className="p-6">
+              <FaHardHat className="text-5xl text-primary mx-auto mb-4" />
+              <h3 className="text-4xl font-bold text-foreground mb-2">10+</h3>
+              <p className="text-gray-600 dark:text-gray-300 font-medium uppercase tracking-wide">Years Experience</p>
+            </div>
+            <div className="p-6">
+              <FaCheckCircle className="text-5xl text-primary mx-auto mb-4" />
+              <h3 className="text-4xl font-bold text-foreground mb-2">100%</h3>
+              <p className="text-gray-600 dark:text-gray-300 font-medium uppercase tracking-wide">Project Completion</p>
+            </div>
+            <div className="p-6">
+              <FaSmile className="text-5xl text-primary mx-auto mb-4" />
+              <h3 className="text-4xl font-bold text-foreground mb-2">A+</h3>
+              <p className="text-gray-600 dark:text-gray-300 font-medium uppercase tracking-wide">Client Satisfaction</p>
+            </div>
           </div>
         </div>
-        {/* Right - Content */}
-        <div className="md:w-1/2 w-full h-1/2 md:h-full relative">
-          <Image
-            src="/images/bathroom.avif"
-            alt="Modern interior design"
-            fill
-            className="object-cover"
-            priority
-          />
+      </section>
+
+      {/* Who We Are - Clean, Corporate yet Warm */}
+      <section className="py-20 bg-gray-50 dark:bg-zinc-900">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+          <div className="md:w-1/2 relative h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl">
+            {isMounted && (
+              <Image
+                src="/images/houzzSection.avif"
+                alt="Our Team's Work"
+                fill
+                className="object-cover"
+              />
+            )}
+          </div>
+          <div className="md:w-1/2">
+            <h4 className="text-primary font-bold uppercase tracking-widest mb-2">Who We Are</h4>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
+              Partners in Your <br /> Construction Journey
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+              At ValueHomes, we believe that every construction project is an opportunity to improve lives.
+              Our approach is rooted in optimism and precision. We see beyond the blueprints to the
+              memories that will be made in the spaces we build.
+            </p>
+            <p className="text-lg text-gray-500 dark:text-gray-400 mb-8">
+              From complex renovations to custom builds, our team brings a "can-do" attitude and
+              unwavering commitment to quality. We are not just contractors; we are your partners in progress.
+            </p>
+            <Link
+              href="/about"
+              className="text-primary font-bold text-lg border-b-2 border-primary pb-1 hover:text-blue-700 transition-colors"
+            >
+              READ OUR STORY &rarr;
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Learn More */}
-      <section className="h-64 w-full flex text-center items-center justify-center bg-graybackground">
-        <div>
-          <h1 className="text-center text-4xl text-background">
-            Make you Home More Beautiful!!
-          </h1>
-          <button className="mt-8 bg-foreground text-background px-6 py-3 font-semibold uppercase transition-colors duration-300 hover:bg-primary hover:text-background rounded-none">
-            Learn More
-          </button>
+      {/* Featured Projects - Grid Layout */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Featured Projects</h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Explore a selection of our recent work, showcasing our dedication to excellence and innovation.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Project 1 */}
+            <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
+              {isMounted && (
+                <Image
+                  src="/images/KitchenRenovation.jpg"
+                  alt="Modern Kitchen"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                <h3 className="text-white text-2xl font-bold">Kitchen Renovations</h3>
+                <p className="text-gray-200 mt-2">The heart of every home.</p>
+              </div>
+            </div>
+
+            {/* Project 2 */}
+            <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
+              {isMounted && (
+                <Image
+                  src="/images/BasementRenovation.jpg"
+                  alt="Basement Renovation"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                <h3 className="text-white text-2xl font-bold">Basement Renovations</h3>
+                <p className="text-gray-200 mt-2">Maximize your living space.</p>
+              </div>
+            </div>
+
+            {/* Project 3 */}
+            <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
+              {isMounted && (
+                <Image
+                  src="/images/Housernovationwork.jpg"
+                  alt="Whole House Renovation"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                <h3 className="text-white text-2xl font-bold">Whole House Renovations</h3>
+                <p className="text-gray-200 mt-2">Transforming spaces completely.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              href="/projects"
+              className="bg-transparent border-2 border-primary text-primary px-8 py-3 rounded-full font-bold hover:bg-primary hover:text-white transition-all duration-300"
+            >
+              VIEW ALL PROJECTS
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action - Blue Background */}
+      <section className="py-24 bg-primary text-white text-center">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to Build Your Future?</h2>
+          <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90">
+            Let's discuss your vision and how we can bring it to life with our expert team.
+          </p>
+          <Link
+            href="/contact"
+            className="bg-white text-primary px-10 py-5 rounded-full font-bold text-xl shadow-lg hover:shadow-2xl hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 inline-block"
+          >
+            GET A FREE QUOTE
+          </Link>
         </div>
       </section>
     </main>

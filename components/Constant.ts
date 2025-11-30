@@ -3,10 +3,15 @@ export const servicesTemplateData = {
     title: "Kitchen Renovations",
     heroImg: "/images/kitchen.avif",
     imageGallery: [
-      "/images/kitchenGallery/kitchen1.avif",
-      "/images/kitchenGallery/kitchen2.avif",
-      "/images/kitchenGallery/kitchen3.avif",
-      "/images/kitchenGallery/kitchen4.avif",
+      "/images/KitchenRenovation.jpg",
+      "/images/Ktichencabninetrenovation.jpg",
+      "/images/ModenKitchens.jpg",
+      "/images/ModernKitchenWork.jpg",
+      "/images/KitchenCabinet.jpg",
+      "/images/KitchenMaking.webp",
+      "/images/kitchenGallery/kitchen5.jpg",
+      "/images/kitchenGallery/kitchen6.jpg",
+      "/images/kitchenGallery/kitchen7.jpg",
     ],
     content: {
       title: "Kitchen Renovation Contractor",
@@ -35,6 +40,8 @@ export const servicesTemplateData = {
     title: "Whole House Renovations",
     heroImg: "/images/wholeHouse.avif",
     imageGallery: [
+      "/images/Housernovationwork.jpg",
+      "/images/HouseWindow.jpg",
       "/images/wholeHouseGallery/wholeHouse1.avif",
       "/images/wholeHouseGallery/wholeHouse2.avif",
       "/images/wholeHouseGallery/wholeHouse3.avif",
@@ -51,10 +58,11 @@ export const servicesTemplateData = {
     title: "Basement Renovations",
     heroImg: "/images/basement.avif",
     imageGallery: [
-      "/images/hero1.avif",
-      "/images/hero2.avif",
-      "/images/hero3.avif",
-      "/images/hero4.avif",
+      "/images/BasementRenovation.jpg",
+      "/images/BasementRenovationNearme.jpg",
+      "/images/Basementwork.jpg",
+      "/images/basement-renovation.jpg",
+      "/images/basement-renovations.jpg",
     ],
     content: {
       title: "Basement Renovation Contractor",
@@ -64,7 +72,7 @@ export const servicesTemplateData = {
     designImg: "/images/hero4.avif",
   },
   cleaning: {
-     title: "Cleaning Services",
+    title: "Cleaning Services",
     heroImg: "/images/cleaingHouse.avif",
     imageGallery: [
       "/images/cleaningHouseGallery/cleaningHouse1.avif",

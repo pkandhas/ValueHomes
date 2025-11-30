@@ -3,6 +3,7 @@ import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
+import Chatbot from "@/components/ui/Chatbot";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,12 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${oswald.variable} antialiased min-h-screen`}
       >
         <Navbar />
         <main>{children}</main>
+        <Chatbot />
         <Footer />
       </body>
     </html>

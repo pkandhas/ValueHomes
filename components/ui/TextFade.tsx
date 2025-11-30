@@ -1,7 +1,7 @@
 'use client';
 import { motion, useInView } from 'framer-motion';
 import React from 'react';
- 
+
 export function TextFade({
   direction,
   children,
@@ -15,7 +15,7 @@ export function TextFade({
 }) {
   const FADE_DOWN = {
     // show: { opacity: 1, y: 0, transition: { type: 'spring', delay: 0.20, duration: 1 } },
-    show: { opacity: 1, y: 0, transition: { type: 'spring', duration: 1 } },
+    show: { opacity: 1, y: 0, transition: { type: 'spring', duration: 1 } as const },
     hidden: { opacity: 0, y: direction === 'down' ? -30 : 30 },
   };
   const ref = React.useRef(null);
