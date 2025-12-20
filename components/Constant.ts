@@ -10,7 +10,6 @@ export const servicesTemplateData = {
       "/images/KitchenCabinet.jpg",
       "/images/KitchenMaking.webp",
       "/images/kitchenGallery/kitchen6.jpg",
-      "/images/kitchenGallery/kitchen7.jpg",
     ],
     content: {
       title: "Kitchen Renovation Contractor",
