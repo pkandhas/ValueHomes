@@ -20,7 +20,6 @@ export function TextFade({
   };
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.8 });
-  console.log("isin", isInView)
   return (
     <motion.div
       ref={ref}

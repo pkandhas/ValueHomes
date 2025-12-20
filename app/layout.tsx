@@ -29,6 +29,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${oswald.variable} antialiased min-h-screen`}
+        suppressHydrationWarning
       >
         <Navbar />
         <main>{children}</main>

@@ -3,19 +3,22 @@ import AutoScaleCarousel from "@/components/ui/AutoScaleCarousel";
 import Image from "next/image";
 import Link from "next/link";
 import { FaCheckCircle, FaHome, FaHardHat, FaSmile } from "react-icons/fa";
-import { useState, useEffect } from "react";
+
+import kitchenCabinetImg from "@/public/images/Ktichencabninetrenovation.jpg";
+import houseRenovationImg from "@/public/images/Housernovationwork.jpg";
+import basementRenovationImg from "@/public/images/BasementRenovation.jpg";
+import kitchenRenovationImg from "@/public/images/KitchenRenovation.jpg";
+
+// Reusing houseRenovationImg for the missing houzzSection.avif
+const whoWeAreImg = houseRenovationImg;
 
 export default function Home() {
-  const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const slides = [
-    { src: "/images/Ktichencabninetrenovation.jpg", alt: "Exquisite Kitchens" },
-    { src: "/images/Housernovationwork.jpg", alt: "Modern Living" },
-    { src: "/images/BasementRenovation.jpg", alt: "Basement Renovations" },
+    { src: kitchenCabinetImg, alt: "Exquisite Kitchens" },
+    { src: houseRenovationImg, alt: "Modern Living" },
+    { src: basementRenovationImg, alt: "Basement Renovations" },
   ];
 
   return (
@@ -29,7 +32,7 @@ export default function Home() {
               BUILDING A BETTER FUTURE
             </h1>
             <p className="text-xl md:text-2xl font-light mb-10 drop-shadow-md max-w-3xl mx-auto">
-              We don't just build structures; we create spaces where life happens.
+              We don&apos;t just build structures; we create spaces where life happens.
               Experience the optimism of a perfectly crafted home.
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center">
@@ -82,14 +85,13 @@ export default function Home() {
       <section className="py-20 bg-gray-50 dark:bg-zinc-900">
         <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
           <div className="md:w-1/2 relative h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl">
-            {isMounted && (
-              <Image
-                src="/images/houzzSection.avif"
-                alt="Our Team's Work"
-                fill
-                className="object-cover"
-              />
-            )}
+            <Image
+              src={whoWeAreImg}
+              alt="Our Team's Work"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
           <div className="md:w-1/2">
             <h4 className="text-primary font-bold uppercase tracking-widest mb-2">Who We Are</h4>
@@ -102,7 +104,7 @@ export default function Home() {
               memories that will be made in the spaces we build.
             </p>
             <p className="text-lg text-gray-500 dark:text-gray-400 mb-8">
-              From complex renovations to custom builds, our team brings a "can-do" attitude and
+              From complex renovations to custom builds, our team brings a &quot;can-do&quot; attitude and
               unwavering commitment to quality. We are not just contractors; we are your partners in progress.
             </p>
             <Link
@@ -128,14 +130,13 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Project 1 */}
             <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
-              {isMounted && (
-                <Image
-                  src="/images/KitchenRenovation.jpg"
-                  alt="Modern Kitchen"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              )}
+              <Image
+                src={kitchenRenovationImg}
+                alt="Modern Kitchen"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
                 <h3 className="text-white text-2xl font-bold">Kitchen Renovations</h3>
                 <p className="text-gray-200 mt-2">The heart of every home.</p>
@@ -144,14 +145,13 @@ export default function Home() {
 
             {/* Project 2 */}
             <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
-              {isMounted && (
-                <Image
-                  src="/images/BasementRenovation.jpg"
-                  alt="Basement Renovation"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              )}
+              <Image
+                src={basementRenovationImg}
+                alt="Basement Renovation"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
                 <h3 className="text-white text-2xl font-bold">Basement Renovations</h3>
                 <p className="text-gray-200 mt-2">Maximize your living space.</p>
@@ -160,14 +160,13 @@ export default function Home() {
 
             {/* Project 3 */}
             <div className="group relative h-[400px] overflow-hidden rounded-xl shadow-lg cursor-pointer">
-              {isMounted && (
-                <Image
-                  src="/images/Housernovationwork.jpg"
-                  alt="Whole House Renovation"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              )}
+              <Image
+                src={houseRenovationImg}
+                alt="Whole House Renovation"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
                 <h3 className="text-white text-2xl font-bold">Whole House Renovations</h3>
                 <p className="text-gray-200 mt-2">Transforming spaces completely.</p>
@@ -191,7 +190,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to Build Your Future?</h2>
           <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90">
-            Let's discuss your vision and how we can bring it to life with our expert team.
+            Let&apos;s discuss your vision and how we can bring it to life with our expert team.
           </p>
           <Link
             href="/contact"

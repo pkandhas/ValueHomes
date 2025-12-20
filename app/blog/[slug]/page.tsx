@@ -5,6 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useParams } from "next/navigation";
 
+import kitchenImg from "@/public/images/kitchenGallery/kitchen5.jpg";
+import bathroomImg from "@/public/images/bathroomGallery/bathroom1.avif";
+import basementImg from "@/public/images/BasementRenovation.jpg";
+import wholeHouseImg from "@/public/images/wholeHouseGallery/wholeHouse1.avif";
+
 // This would typically come from a CMS or API. 
 // For now, we'll duplicate the data or import it if we moved it to a constant file.
 // To keep it simple for this step, I'll define a lookup here.
@@ -13,17 +18,17 @@ const blogPosts = {
         title: "Top 10 Kitchen Renovation Trends for 2024",
         content: (
             <>
-                <p className="mb-6">The kitchen is the heart of the home, and in 2024, we're seeing a shift towards spaces that are not only functional but also deeply personal and sustainable. Here are the top trends defining kitchen renovations this year.</p>
+                <p className="mb-6">The kitchen is the heart of the home, and in 2024, we&apos;re seeing a shift towards spaces that are not only functional but also deeply personal and sustainable. Here are the top trends defining kitchen renovations this year.</p>
                 <h3 className="text-2xl font-bold mb-4">1. Smart Kitchens</h3>
                 <p className="mb-6">Technology is integrated into every function, from faucets to fridges and lighting. Smart kitchens are becoming a standard for convenience and efficiency.</p>
                 <h3 className="text-2xl font-bold mb-4">2. Sustainable Materials</h3>
                 <p className="mb-6">Eco-friendly choices are more popular than ever. Recycled countertops, bamboo flooring, and energy-efficient appliances are top of the list.</p>
                 <h3 className="text-2xl font-bold mb-4">3. Bold Colors</h3>
                 <p className="mb-6">While white kitchens are timeless, 2024 is embracing color. Deep greens, navy blues, and even warm terracottas are making a splash on cabinetry.</p>
-                <p>Whether you're planning a minor update or a major overhaul, these trends offer something for every taste and budget.</p>
+                <p>Whether you&apos;re planning a minor update or a major overhaul, these trends offer something for every taste and budget.</p>
             </>
         ),
-        image: "/images/kitchen.avif",
+        image: kitchenImg,
         date: "October 15, 2023",
         author: "ValueHomes Team",
         category: "Kitchen",
@@ -41,7 +46,7 @@ const blogPosts = {
                 <p className="mb-6">Seeing the floor extend underneath the vanity tricks the eye into thinking the floor area is larger than it is.</p>
             </>
         ),
-        image: "/images/bathroom.avif",
+        image: bathroomImg,
         date: "November 2, 2023",
         author: "Sarah Jenkins",
         category: "Bathroom",
@@ -59,7 +64,7 @@ const blogPosts = {
                 <p className="mb-6">Basements often lack natural light. Plan for a layered lighting scheme with recessed lights, sconces, and lamps to create a warm atmosphere.</p>
             </>
         ),
-        image: "/images/basement.avif",
+        image: basementImg,
         date: "November 20, 2023",
         author: "Mike Ross",
         category: "Basement",
@@ -77,7 +82,7 @@ const blogPosts = {
                 <p className="mb-6">Get all the dust and noise over with in one go, rather than living in a construction zone for years on and off.</p>
             </>
         ),
-        image: "/images/wholeHouse.avif",
+        image: wholeHouseImg,
         date: "December 5, 2023",
         author: "ValueHomes Team",
         category: "Renovation",

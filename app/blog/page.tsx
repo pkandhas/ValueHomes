@@ -4,13 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import kitchenImg from "@/public/images/kitchenGallery/kitchen5.jpg";
+import bathroomImg from "@/public/images/bathroomGallery/bathroom1.avif";
+import basementImg from "@/public/images/BasementRenovation.jpg";
+import wholeHouseImg from "@/public/images/wholeHouseGallery/wholeHouse1.avif";
+import heroImg from "@/public/images/Housernovationwork.jpg";
+
 const blogPosts = [
     {
         id: 1,
         title: "Top 10 Kitchen Renovation Trends for 2024",
         slug: "top-10-kitchen-renovation-trends-2024",
         excerpt: "Discover the latest styles, materials, and technologies that are transforming kitchens this year. From smart appliances to sustainable materials, find out what's hot.",
-        image: "/images/kitchen.avif",
+        image: kitchenImg,
         date: "October 15, 2023",
         author: "ValueHomes Team",
         category: "Kitchen",
@@ -20,7 +26,7 @@ const blogPosts = [
         title: "How to Maximize Space in a Small Bathroom",
         slug: "maximize-space-small-bathroom",
         excerpt: "Small bathrooms can still be functional and stylish. Learn our expert tips on layout, storage solutions, and design tricks to make your small bath feel big.",
-        image: "/images/bathroom.avif",
+        image: bathroomImg,
         date: "November 2, 2023",
         author: "Sarah Jenkins",
         category: "Bathroom",
@@ -30,7 +36,7 @@ const blogPosts = [
         title: "The Ultimate Guide to Basement Finishing",
         slug: "ultimate-guide-basement-finishing",
         excerpt: "Turning your basement into a livable space adds value and comfort to your home. Here is everything you need to know before starting your basement project.",
-        image: "/images/basement.avif",
+        image: basementImg,
         date: "November 20, 2023",
         author: "Mike Ross",
         category: "Basement",
@@ -40,7 +46,7 @@ const blogPosts = [
         title: "Why Whole House Renovation Might Be Right for You",
         slug: "why-whole-house-renovation",
         excerpt: "Thinking about moving? A whole house renovation might be a better option. Explore the benefits of transforming your current home into your dream home.",
-        image: "/images/wholeHouse.avif",
+        image: wholeHouseImg,
         date: "December 5, 2023",
         author: "ValueHomes Team",
         category: "Renovation",
@@ -53,7 +59,7 @@ const Blog = () => {
             {/* Hero Section */}
             <div className="relative h-[400px] w-full flex items-center justify-center">
                 <Image
-                    src="/images/Housernovationwork.jpg"
+                    src={heroImg}
                     alt="Blog Hero"
                     fill
                     className="object-cover brightness-50"

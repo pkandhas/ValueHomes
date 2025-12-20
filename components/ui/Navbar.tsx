@@ -31,11 +31,7 @@ export const Navbar = () => {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const subMenu = useRef<HTMLUListElement>(null);
 
-  const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,7 +128,7 @@ export const Navbar = () => {
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-white hover:text-green-600 font-semibold transition-colors duration-300 whitespace-nowrap"
             >
-              {isMounted && <FaWhatsapp className="text-xl text-green-600" />}
+              <FaWhatsapp className="text-xl text-green-600" />
               <span>+1 368-999-1222</span>
             </a>
           </div>
@@ -152,21 +148,21 @@ export const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden text-3xl text-white cursor-pointer"
           >
-            {isMounted && <HiOutlineMenu />}
+            <HiOutlineMenu />
           </button>
         </div>
       </div>
 
       {isOpen && (
-        <div className="lg:hidden bg-background border-t border-gray-200 shadow-md mt-5">
-          <nav className="flex flex-col px-6 py-4 space-y-4 text-foreground font-medium">
+        <div className="lg:hidden bg-gray-900 border-t border-gray-800 shadow-md mt-5">
+          <nav className="flex flex-col px-6 py-4 space-y-4 text-white font-medium">
             {navItems.map((item) => {
               return (
                 <div key={item.name}>
                   {item.subMenu ? (
                     <div>
                       <Link
-                        className="hover:text-primary transition border-b border-gray-100 dark:border-gray-700 text-sm"
+                        className="hover:text-primary transition border-b border-gray-800 text-sm"
                         key={item.name}
                         href={item.href}
                         onClick={() => toggleMenu(item.name)}
@@ -174,13 +170,13 @@ export const Navbar = () => {
                         {item.viewName}
                       </Link>
                       {openMenu === item.name && (
-                        <div className="flex flex-col px-6 py-4 space-y-4 text-foreground font-medium">
+                        <div className="flex flex-col px-6 py-4 space-y-4 text-white font-medium">
                           {item.subMenu?.map((submenu) => {
                             return (
                               <div key={submenu.name} className="flex">
-                                {isMounted && <IoIosArrowForward className="mt-0.5 pr-1 font-bold" />}
+                                <IoIosArrowForward className="mt-0.5 pr-1 font-bold" />
                                 <Link
-                                  className="hover:text-primary transition border-b border-gray-100 dark:border-gray-700 text-sm uppercase"
+                                  className="hover:text-primary transition border-b border-gray-800 text-sm uppercase"
                                   href={submenu.href}
                                 >
                                   {submenu.name}
@@ -193,7 +189,7 @@ export const Navbar = () => {
                     </div>
                   ) : (
                     <Link
-                      className="hover:text-primary transition border-b border-gray-100 dark:border-gray-700 text-sm"
+                      className="hover:text-primary transition border-b border-gray-800 text-sm"
                       key={item.name}
                       href={item.href}
                     >

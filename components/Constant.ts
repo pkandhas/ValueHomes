@@ -9,7 +9,6 @@ export const servicesTemplateData = {
       "/images/ModernKitchenWork.jpg",
       "/images/KitchenCabinet.jpg",
       "/images/KitchenMaking.webp",
-      "/images/kitchenGallery/kitchen5.jpg",
       "/images/kitchenGallery/kitchen6.jpg",
       "/images/kitchenGallery/kitchen7.jpg",
     ],

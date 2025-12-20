@@ -5,7 +5,7 @@ interface LogoProps {
     isScrolled?: boolean;
 }
 
-export const Logo: React.FC<LogoProps> = ({ className, isScrolled }) => {
+export const Logo: React.FC<LogoProps> = ({ className }) => {
     // Text color is always white as per the dark header design
     const textColor = "#ffffff";
     const subTextColor = "#e5e7eb"; // gray-200
